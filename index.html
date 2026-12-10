@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>住好家 - 发现理想生活</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b28;
+      --muted: #78827d;
+      --green: #187a5a;
+      --green-dark: #10553f;
+      --mint: #e8f4ec;
+      --paper: #f6f7f5;
+      --line: #e8ebe7;
+      --white: #fff;
+      --shadow: 0 16px 45px rgba(34, 52, 43, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid rgba(32,43,40,.05);
+    }
+    .nav { display: flex; align-items: center; gap: 42px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 780; letter-spacing: -.8px; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      color: white; background: var(--green); border-radius: 12px;
+      font-size: 19px; transform: rotate(-4deg);
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #64716b; font-size: 14px; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 650; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+    .city { color: #35413c; border: 0; background: none; font-size: 14px; }
+    .city span { color: var(--muted); margin-left: 4px; font-size: 11px; }
+    .login { border: 0; background: none; color: #44504a; font-size: 14px; }
+    .avatar { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #e6eee8; color: var(--green); font-weight: 700; }
+
+    .hero {
+      position: relative; overflow: hidden; min-height: 414px;
+      display: flex; align-items: center; color: white;
+      background:
+        linear-gradient(90deg, rgba(13,42,33,.88) 0%, rgba(13,42,33,.66) 43%, rgba(13,42,33,.08) 100%),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85") center 52% / cover;
+    }
+    .hero-content { position: relative; width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 58px 0 62px; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 1.8px; color: #c6e4d3; font-weight: 650; }
+    .eyebrow i { display: inline-block; width: 22px; height: 1px; background: #a7d7bb; }
+    h1 { font-size: clamp(36px, 5vw, 55px); line-height: 1.16; letter-spacing: -2px; margin: 19px 0 13px; font-weight: 720; }
+    .hero-sub { color: rgba(255,255,255,.77); font-size: 16px; margin: 0 0 30px; }
+    .search-box {
+      width: min(700px, 100%); min-height: 64px; display: flex; align-items: center;
+      padding: 7px 8px 7px 20px; border-radius: 13px; background: white;
+      box-shadow: 0 15px 40px rgba(0,0,0,.2); color: var(--ink);
+    }
+    .search-icon { width: 20px; height: 20px; color: #87918c; margin-right: 12px; flex: none; }
+    .search-box input { flex: 1; min-width: 0; border: 0; outline: 0; color: var(--ink); font-size: 14px; background: transparent; }
+    .search-box input::placeholder { color: #a0a9a4; }
+    .search-box button { height: 48px; padding: 0 25px; border: 0; border-radius: 9px; color: white; background: var(--green); font-weight: 650; transition: background .2s; }
+    .search-box button:hover { background: var(--green-dark); }
+    .hot-search { display: flex; gap: 17px; align-items: center; margin-top: 16px; font-size: 12px; color: rgba(255,255,255,.7); }
+    .hot-search a { color: rgba(255,255,255,.86); }
+    .hero-count { position: absolute; right: 0; bottom: 67px; color: rgba(255,255,255,.8); font-size: 13px; }
+    .hero-count strong { display: block; color: #fff; font-size: 27px; letter-spacing: -.5px; margin-bottom: 2px; }
+
+    .quick-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: -1px; }
+    .quick-card {
+      display: flex; gap: 14px; align-items: center; background: white;
+      padding: 19px 21px; border: 1px solid #eef0ed; transition: transform .2s, box-shadow .2s;
+    }
+    .quick-card:first-child { border-radius: 0 0 0 14px; }
+    .quick-card:last-child { border-radius: 0 0 14px 0; }
+    .quick-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .quick-icon { width: 43px; height: 43px; display: grid; place-items: center; flex: none; border-radius: 13px; background: var(--mint); color: var(--green); font-size: 20px; }
+    .quick-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .quick-card small { color: var(--muted); font-size: 11px; }
+
+    main { padding: 56px 0 70px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 23px; }
+    .section-heading h2 { font-size: 25px; letter-spacing: -.8px; margin: 0 0 7px; }
+    .section-heading p { color: var(--muted); font-size: 13px; margin: 0; }
+    .more-link { color: var(--green); font-size: 13px; font-weight: 650; }
+
+    .filters { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filter-chip { border: 1px solid var(--line); padding: 9px 15px; border-radius: 8px; background: white; color: #5e6963; font-size: 12px; transition: all .2s; }
+    .filter-chip:hover { border-color: #9ac9ac; color: var(--green); }
+    .filter-chip.selected { border-color: var(--green); color: var(--green); background: #eff8f1; font-weight: 650; }
+    .filter-spacer { flex: 1; }
+    .sort-label { color: var(--muted); font-size: 12px; }
+    .sort-select { border: 0; background: transparent; color: #47534d; font-size: 12px; outline: 0; }
+    .listing-meta { display: flex; justify-content: space-between; align-items: center; margin: 0 0 15px; color: var(--muted); font-size: 12px; }
+    .listing-meta strong { color: var(--ink); }
+    .listings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .property-card { overflow: hidden; border-radius: 13px; background: white; border: 1px solid #edf0ec; transition: transform .25s, box-shadow .25s; }
+    .property-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .photo-wrap { position: relative; height: 215px; overflow: hidden; background: #e8ece8; }
+    .photo-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .property-card:hover .photo-wrap img { transform: scale(1.04); }
+    .badge { position: absolute; top: 13px; left: 13px; padding: 6px 9px; background: rgba(255,255,255,.94); border-radius: 5px; font-size: 10px; color: var(--green); font-weight: 700; }
+    .heart { position: absolute; top: 11px; right: 12px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 0; background: rgba(255,255,255,.92); color: #78827d; font-size: 19px; transition: all .2s; }
+    .heart.saved { color: #e16663; }
+    .card-body { padding: 16px 17px 17px; }
+    .card-title { font-size: 16px; font-weight: 680; margin: 0 0 8px; letter-spacing: -.3px; }
+    .card-spec { color: #65716a; font-size: 12px; margin-bottom: 9px; }
+    .card-location { display: flex; align-items: center; gap: 4px; color: #8a948e; font-size: 11px; }
+    .card-location svg { width: 13px; height: 13px; }
+    .tags { display: flex; gap: 6px; margin-top: 11px; }
+    .tag { padding: 4px 7px; border-radius: 4px; background: #f3f5f2; color: #718078; font-size: 10px; }
+    .card-bottom { display: flex; align-items: end; justify-content: space-between; margin-top: 15px; padding-top: 13px; border-top: 1px solid #f0f2ef; }
+    .price { color: #d6754c; font-size: 20px; font-weight: 750; letter-spacing: -.5px; }
+    .price small { font-size: 11px; font-weight: 450; color: #9aa39e; letter-spacing: 0; }
+    .price-total { color: #87918b; font-size: 10px; text-align: right; }
+    .card-actions { display: flex; gap: 8px; margin-top: 13px; }
+    .card-actions button { min-height: 36px; border-radius: 7px; font-size: 11px; font-weight: 650; }
+    .detail-action { flex: 1; border: 1px solid var(--line); background: white; color: #58645d; }
+    .book-action { flex: 1.25; border: 1px solid var(--green); background: var(--green); color: white; }
+    .detail-action:hover { border-color: #9ac9ac; color: var(--green); }
+    .book-action:hover { background: var(--green-dark); }
+    .property-card[hidden] { display: none; }
+    .modal-content { max-height: min(78vh, 680px); overflow: auto; }
+    .detail-photo { width: 100%; height: 210px; object-fit: cover; border-radius: 10px; background: var(--mint); }
+    .detail-price { color: #d6754c; font-size: 25px; font-weight: 750; margin: 14px 0 6px; }
+    .detail-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #536057; font-size: 12px; }
+    .detail-description { color: #68746d; font-size: 12px; line-height: 1.8; margin: 14px 0; }
+    .detail-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+    .account-tabs { display: flex; gap: 8px; margin: 16px 0; }
+    .account-tabs button { border: 1px solid var(--line); background: white; color: #66716b; padding: 8px 11px; border-radius: 7px; font-size: 12px; }
+    .account-tabs button.active { color: var(--green); background: var(--mint); border-color: #b7d9c3; }
+    .account-list { display: grid; gap: 9px; }
+    .account-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+    .account-item strong { display: block; font-size: 12px; margin-bottom: 4px; }
+    .account-item small { color: var(--muted); font-size: 11px; }
+    .account-item button { border: 0; background: none; color: var(--green); font-size: 11px; white-space: nowrap; }
+    .account-empty { color: var(--muted); font-size: 12px; padding: 24px 12px; text-align: center; background: #f8faf8; border-radius: 9px; }
+    .booking-note { color: var(--muted); font-size: 11px; line-height: 1.6; margin: 10px 0 0; }
+    .empty { grid-column: 1 / -1; padding: 50px; text-align: center; color: var(--muted); background: white; border-radius: 12px; }
+    .trust-row { display: flex; justify-content: center; align-items: center; gap: 32px; border-top: 1px solid var(--line); margin-top: 58px; padding-top: 26px; color: #7e8982; font-size: 11px; }
+    .trust-row span { display: flex; align-items: center; gap: 7px; }
+    .trust-row b { color: var(--green); font-size: 15px; }
+
+    footer { border-top: 1px solid var(--line); background: white; padding: 25px 0; color: #89938d; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; }
+    .toast { position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #26332d; color: white; padding: 12px 19px; border-radius: 8px; box-shadow: var(--shadow); font-size: 13px; transition: all .25s; z-index: 5; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 10; display: none; place-items: center; padding: 20px; background: rgba(18,30,24,.48); backdrop-filter: blur(4px); }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(420px, 100%); position: relative; padding: 30px; border-radius: 16px; background: white; box-shadow: 0 25px 80px rgba(0,0,0,.2); }
+    .modal-close { position: absolute; top: 15px; right: 17px; border: 0; background: none; color: #87918b; font-size: 23px; }
+    .modal h3 { margin: 0 0 9px; font-size: 20px; }
+    .modal p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0 0 20px; }
+    .modal input { width: 100%; height: 46px; border: 1px solid var(--line); border-radius: 8px; padding: 0 13px; outline: 0; margin-bottom: 11px; }
+    .modal select { width: 100%; height: 46px; border: 1px solid var(--line); border-radius: 8px; padding: 0 13px; outline: 0; margin-bottom: 11px; color: var(--ink); background: white; }
+    .modal input:focus { border-color: #69a98a; }
+    .modal-submit { width: 100%; height: 46px; border: 0; border-radius: 8px; background: var(--green); color: white; font-weight: 650; }
+
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 32px, 600px); }
+      .topbar { height: 66px; }
+      .nav { gap: 16px; }
+      .nav-links { display: none; }
+      .city { font-size: 12px; }
+      .nav-right { gap: 12px; }
+      .login { display: none; }
+      .hero { min-height: 390px; background-position: 58% center; }
+      .hero-content { width: calc(100% - 36px); }
+      .hero-count { display: none; }
+      .quick-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .quick-card { padding: 14px 12px; border-radius: 10px !important; }
+      .quick-icon { width: 38px; height: 38px; }
+      main { padding-top: 40px; }
+      .listings { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .photo-wrap { height: 170px; }
+      .card-body { padding: 13px; }
+      .card-title { font-size: 14px; }
+      .card-spec { line-height: 1.6; }
+      .trust-row { gap: 13px; flex-wrap: wrap; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 28px); }
+      .brand { font-size: 18px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .avatar { width: 32px; height: 32px; }
+      .hero { min-height: 405px; }
+      .hero-content { width: calc(100% - 28px); padding: 48px 0; }
+      h1 { font-size: 39px; }
+      .hero-sub { font-size: 14px; }
+      .search-box { min-height: 58px; padding-left: 13px; }
+      .search-box input { font-size: 12px; }
+      .search-box button { height: 44px; padding: 0 16px; font-size: 13px; }
+      .hot-search { gap: 11px; }
+      .quick-card { gap: 9px; }
+      .quick-card strong { font-size: 12px; }
+      .quick-card small { font-size: 10px; }
+      .section-heading h2 { font-size: 22px; }
+      .section-heading p { font-size: 11px; }
+      .filters { gap: 7px; }
+      .filter-chip { padding: 8px 11px; font-size: 11px; }
+      .sort-label { display: none; }
+      .photo-wrap { height: 132px; }
+      .badge { top: 8px; left: 8px; font-size: 9px; }
+      .heart { top: 7px; right: 7px; width: 29px; height: 29px; }
+      .card-body { padding: 11px; }
+      .card-title { font-size: 13px; line-height: 1.45; }
+      .card-spec { font-size: 10px; }
+      .card-location { font-size: 10px; }
+      .tag { font-size: 9px; padding: 4px 5px; }
+      .price { font-size: 17px; }
+      .price small { font-size: 9px; }
+      .price-total { font-size: 9px; }
+      .footer-inner { gap: 8px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="住好家首页"><span class="brand-mark">住</span>住好家</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="active" href="#homes" data-mode="sale">买房</a>
+        <a href="#homes" data-mode="rent">租房</a>
+        <a href="#homes" data-mode="favorites">我的收藏</a>
+      </nav>
+      <div class="nav-right">
+        <button class="city" id="cityButton" type="button">北京 <span>⌄</span></button>
+        <button class="login" type="button" data-account>我的看房</button>
+        <button class="avatar" type="button" aria-label="我的看房" data-account>我</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow"><i></i> FIND YOUR PLACE <i></i></div>
+      <h1>好房子，住进好生活</h1>
+      <p class="hero-sub">真实房源 · 专业顾问 · 让每一次选择都更安心</p>
+      <form class="search-box" id="searchForm">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="searchInput" type="search" placeholder="试试输入小区、商圈或地铁线" aria-label="搜索房源">
+        <button type="submit">开始找房</button>
+      </form>
+      <div class="hot-search"><span>热门搜索</span><a href="#homes" data-query="朝阳">朝阳</a><a href="#homes" data-query="地铁">近地铁</a><a href="#homes" data-query="三居">三居室</a><a href="#homes" data-query="海淀">海淀</a></div>
+      <div class="hero-count"><strong>8</strong>套精选示例房源</div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="quick-row" aria-label="找房快捷入口">
+      <a class="quick-card" href="#homes" data-filter="全部"><span class="quick-icon">⌂</span><span><strong>二手好房</strong><small>精选优质 · 即看即买</small></span></a>
+      <a class="quick-card" href="#homes" data-mode="rent"><span class="quick-icon">♧</span><span><strong>品质租房</strong><small>安心入住 · 省心生活</small></span></a>
+      <a class="quick-card" href="#homes" data-mode="favorites"><span class="quick-icon">♡</span><span><strong>我的收藏</strong><small>心仪房源 · 随时回看</small></span></a>
+    </div>
+  </div>
+
+  <main class="wrap" id="homes">
+    <div class="section-heading">
+      <div><h2 id="listingHeading">为你推荐</h2><p id="listingSubtitle">根据热门区域与品质筛选，发现值得看的好房</p></div>
+      <a href="#homes" class="more-link" id="resetFilters">重置筛选 <span aria-hidden="true">↻</span></a>
+    </div>
+    <div class="filters" role="group" aria-label="房源筛选">
+      <button class="filter-chip selected" data-filter="全部">全部房源</button>
+      <button class="filter-chip" data-filter="一居">一居室</button>
+      <button class="filter-chip" data-filter="两居">两居室</button>
+      <button class="filter-chip" data-filter="三居">三居室</button>
+      <button class="filter-chip" data-filter="朝阳">朝阳区</button>
+      <button class="filter-chip" data-filter="海淀">海淀区</button>
+      <label class="sort-label" for="budgetSelect">预算</label>
+      <select class="sort-select" id="budgetSelect" aria-label="预算范围">
+        <option value="all">不限</option>
+        <option value="under500">500万以内</option>
+        <option value="500to800">500-800万</option>
+        <option value="over800">800万以上</option>
+      </select>
+      <span class="filter-spacer"></span>
+      <label class="sort-label" for="sortSelect">排序</label>
+      <select class="sort-select" id="sortSelect" aria-label="排序方式">
+        <option value="default">智能排序</option>
+        <option value="low">价格从低到高</option>
+        <option value="high">价格从高到低</option>
+      </select>
+    </div>
+    <div class="listing-meta"><span>共找到 <strong id="resultCount">6</strong> 套好房</span><span id="sortHint">房源信息仅供演示参考</span></div>
+
+    <div class="listings" id="listingGrid">
+      <article class="property-card" data-id="bj-001" data-kind="sale" data-area="朝阳" data-rooms="三居" data-total="698">
+        <div class="photo-wrap"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80" alt="采光充足的现代客厅" loading="lazy"><span class="badge">品质好房</span><button class="heart" aria-label="收藏房源" aria-pressed="false">♡</button></div>
+        <div class="card-body"><h3 class="card-title">望京西园 · 南北通透精装三居</h3><div class="card-spec">3室2厅 · 128㎡ · 南北 · 低楼层</div><div class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>朝阳 · 望京 &nbsp;|&nbsp; 14号线阜通站 680m</div><div class="tags"><span class="tag">满五唯一</span><span class="tag">随时看房</span><span class="tag">近地铁</span></div><div class="card-bottom"><div class="price">698<small> 万</small></div><div class="price-total">约 54,531 元/㎡</div></div></div>
+      </article>
+      <article class="property-card" data-id="bj-002" data-kind="sale" data-area="海淀" data-rooms="两居" data-total="520">
+        <div class="photo-wrap"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=80" alt="温馨明亮的居家空间" loading="lazy"><span class="badge">房东急售</span><button class="heart" aria-label="收藏房源" aria-pressed="false">♡</button></div>
+        <div class="card-body"><h3 class="card-title">西二旗 · 电梯房 · 精致两居</h3><div class="card-spec">2室1厅 · 89㎡ · 南北 · 中楼层</div><div class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>海淀 · 西二旗 &nbsp;|&nbsp; 13号线西二旗站 420m</div><div class="tags"><span class="tag">近地铁</span><span class="tag">视野开阔</span><span class="tag">拎包入住</span></div><div class="card-bottom"><div class="price">520<small> 万</small></div><div class="price-total">约 58,427 元/㎡</div></div></div>
+      </article>
+      <article class="property-card" data-id="bj-003" data-kind="sale" data-area="朝阳" data-rooms="两居" data-total="435">
+        <div class="photo-wrap"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80" alt="简约风格的温暖客厅" loading="lazy"><span class="badge">近地铁</span><button class="heart" aria-label="收藏房源" aria-pressed="false">♡</button></div>
+        <div class="card-body"><h3 class="card-title">双井 · 温馨社区 · 全明两居</h3><div class="card-spec">2室1厅 · 76㎡ · 东南 · 中楼层</div><div class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>朝阳 · 双井 &nbsp;|&nbsp; 10号线双井站 510m</div><div class="tags"><span class="tag">满五年</span><span class="tag">配套成熟</span><span class="tag">采光好</span></div><div class="card-bottom"><div class="price">435<small> 万</small></div><div class="price-total">约 57,237 元/㎡</div></div></div>
+      </article>
+      <article class="property-card" data-id="bj-004" data-kind="sale" data-area="海淀" data-rooms="三居" data-total="880">
+        <div class="photo-wrap"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80&sat=-12" alt="宽敞通透的客餐厅" loading="lazy"><span class="badge">核心地段</span><button class="heart" aria-label="收藏房源" aria-pressed="false">♡</button></div>
+        <div class="card-body"><h3 class="card-title">万柳 · 花园洋房 · 户型方正</h3><div class="card-spec">3室2厅 · 142㎡ · 南北 · 低楼层</div><div class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>海淀 · 万柳 &nbsp;|&nbsp; 10号线巴沟站 750m</div><div class="tags"><span class="tag">人车分流</span><span class="tag">花园社区</span><span class="tag">品质物业</span></div><div class="card-bottom"><div class="price">880<small> 万</small></div><div class="price-total">约 61,972 元/㎡</div></div></div>
+      </article>
+      <article class="property-card" data-id="bj-005" data-kind="sale" data-area="朝阳" data-rooms="三居" data-total="760">
+        <div class="photo-wrap"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80&sat=-18" alt="现代住宅室内设计" loading="lazy"><span class="badge">满五唯一</span><button class="heart" aria-label="收藏房源" aria-pressed="false">♡</button></div>
+        <div class="card-body"><h3 class="card-title">太阳宫 · 精装大三居 · 视野好</h3><div class="card-spec">3室2厅 · 136㎡ · 南北 · 高楼层</div><div class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>朝阳 · 太阳宫 &nbsp;|&nbsp; 10号线太阳宫站 390m</div><div class="tags"><span class="tag">品质装修</span><span class="tag">公园旁</span><span class="tag">有电梯</span></div><div class="card-bottom"><div class="price">760<small> 万</small></div><div class="price-total">约 55,882 元/㎡</div></div></div>
+      </article>
+      <article class="property-card" data-id="bj-006" data-kind="sale" data-area="海淀" data-rooms="两居" data-total="398">
+        <div class="photo-wrap"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=80&sat=-10" alt="简洁自然的客厅空间" loading="lazy"><span class="badge">高性价比</span><button class="heart" aria-label="收藏房源" aria-pressed="false">♡</button></div>
+        <div class="card-body"><h3 class="card-title">清河 · 安静宜居 · 温馨两居</h3><div class="card-spec">2室1厅 · 72㎡ · 南向 · 中楼层</div><div class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>海淀 · 清河 &nbsp;|&nbsp; 8号线永泰庄站 620m</div><div class="tags"><span class="tag">刚需优选</span><span class="tag">生活便利</span><span class="tag">采光充足</span></div><div class="card-bottom"><div class="price">398<small> 万</small></div><div class="price-total">约 55,278 元/㎡</div></div></div>
+      </article>
+      <article class="property-card" data-id="bj-rent-001" data-kind="rent" data-area="朝阳" data-rooms="两居" data-total="1.15">
+        <div class="photo-wrap"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80" alt="整洁舒适的出租公寓" loading="lazy"><span class="badge">整租 · 可入住</span><button class="heart" aria-label="收藏房源" aria-pressed="false">♡</button></div>
+        <div class="card-body"><h3 class="card-title">国贸 · 精装整租 · 采光两居</h3><div class="card-spec">2室1厅 · 82㎡ · 南向 · 中楼层</div><div class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>朝阳 · 国贸 &nbsp;|&nbsp; 1号线国贸站 560m</div><div class="tags"><span class="tag">押一付一</span><span class="tag">家具齐全</span><span class="tag">可短租</span></div><div class="card-bottom"><div class="price">1.15<small> 万/月</small></div><div class="price-total">约 14,024 元/月</div></div></div>
+      </article>
+      <article class="property-card" data-id="bj-rent-002" data-kind="rent" data-area="海淀" data-rooms="一居" data-total="0.72">
+        <div class="photo-wrap"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80" alt="温馨明亮的单身公寓" loading="lazy"><span class="badge">近地铁 · 可看房</span><button class="heart" aria-label="收藏房源" aria-pressed="false">♡</button></div>
+        <div class="card-body"><h3 class="card-title">中关村 · 温馨一居 · 拎包入住</h3><div class="card-spec">1室1厅 · 48㎡ · 东南 · 高楼层</div><div class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>海淀 · 中关村 &nbsp;|&nbsp; 4号线中关村站 380m</div><div class="tags"><span class="tag">独立卫浴</span><span class="tag">家电齐全</span><span class="tag">物业直租</span></div><div class="card-bottom"><div class="price">7,200<small> 元/月</small></div><div class="price-total">押一付一 · 无中介费</div></div></div>
+      </article>
+    </div>
+    <div class="trust-row"><span><b>✓</b> 房源真实核验</span><span><b>✓</b> 专业顾问服务</span><span><b>✓</b> 全程交易保障</span><span><b>✓</b> 7×12小时在线</span></div>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© 2026 住好家 · 让找房简单一点</span><span>房源及价格为演示数据　·　预约信息仅保存在当前设备</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="bookingBackdrop" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal modal-content">
+      <button class="modal-close" data-close="booking" aria-label="关闭">×</button>
+      <h3 id="bookingTitle">预约看房</h3>
+      <p id="bookingProperty">留下联系方式与方便看房的时间，我们会为你保存预约记录。</p>
+      <form id="bookingForm">
+        <input name="name" autocomplete="name" placeholder="怎么称呼你" required>
+        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{7,20}" placeholder="手机号码" required>
+        <input name="date" type="date" aria-label="看房日期" required>
+        <select name="time" aria-label="看房时间" required><option value="">选择看房时段</option><option>09:00 - 12:00</option><option>12:00 - 15:00</option><option>15:00 - 18:00</option><option>18:00 - 20:00</option></select>
+        <button class="modal-submit" type="submit">确认预约</button>
+      </form>
+      <p class="booking-note">演示版本会将预约信息保存在当前浏览器，不会发送给经纪人。</p>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal modal-content">
+      <button class="modal-close" data-close="detail" aria-label="关闭">×</button>
+      <div id="detailContent"></div>
+      <button class="modal-submit" id="detailBook" type="button">预约看房</button>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="accountBackdrop" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="modal modal-content">
+      <button class="modal-close" data-close="account" aria-label="关闭">×</button>
+      <h3 id="accountTitle">我的看房</h3>
+      <p>收藏与预约记录保存在当前设备。</p>
+      <div class="account-tabs">
+        <button class="active" data-account-tab="favorites">我的收藏</button>
+        <button data-account-tab="appointments">预约记录</button>
+      </div>
+      <div class="account-list" id="accountList"></div>
+    </div>
+  </div>
+  <script>
+    const grid = document.getElementById("listingGrid");
+    const cards = Array.from(grid.querySelectorAll(".property-card"));
+    const searchInput = document.getElementById("searchInput");
+    const resultCount = document.getElementById("resultCount");
+    const toast = document.getElementById("toast");
+    const budgetSelect = document.getElementById("budgetSelect");
+    const sortSelect = document.getElementById("sortSelect");
+    const bookingBackdrop = document.getElementById("bookingBackdrop");
+    const detailBackdrop = document.getElementById("detailBackdrop");
+    const accountBackdrop = document.getElementById("accountBackdrop");
+    const accountList = document.getElementById("accountList");
+    const storageKeys = { favorites: "zhuhaojia.favorites.v1", appointments: "zhuhaojia.appointments.v1" };
+    const storedFavorites = readStore(storageKeys.favorites, []);
+    const storedAppointments = readStore(storageKeys.appointments, []);
+    const favorites = new Set(Array.isArray(storedFavorites) ? storedFavorites.filter(id => typeof id === "string") : []);
+    let appointments = Array.isArray(storedAppointments) ? storedAppointments.filter(item => item && typeof item === "object") : [];
+    let activeFilter = "全部";
+    let activeMode = "sale";
+    let accountTab = "favorites";
+    let selectedCard = null;
+    let toastTimer;
+
+    function readStore(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+      } catch (error) {
+        console.error("读取本地看房数据失败：", error);
+        return fallback;
+      }
+    }
+
+    function writeStore(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (error) {
+        console.error("保存本地看房数据失败：", error);
+        showToast("浏览器无法保存数据，请检查存储权限");
+        return false;
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function cardTitle(card) {
+      return card.querySelector(".card-title").textContent.trim();
+    }
+
+    function cardPrice(card) {
+      return `${card.querySelector(".price").textContent.trim()}${card.querySelector(".price small").textContent.trim()}`;
+    }
+
+    function setMode(mode) {
+      activeMode = mode;
+      activeFilter = "全部";
+      document.querySelectorAll("[data-mode]").forEach(link => {
+        link.classList.toggle("active", Boolean(link.closest(".nav-links") && link.dataset.mode === mode));
+      });
+      document.querySelectorAll(".filter-chip").forEach(button => button.classList.toggle("selected", button.dataset.filter === "全部"));
+      document.getElementById("listingHeading").textContent =
+        mode === "rent" ? "品质租房" : mode === "favorites" ? "我的收藏" : "为你推荐";
+      document.getElementById("listingSubtitle").textContent =
+        mode === "rent" ? "精选整租与品质公寓，找到舒适的家" :
+        mode === "favorites" ? "你收藏的房源都会保存在这台设备上" :
+        "根据热门区域与品质筛选，发现值得看的好房";
+      const options = mode === "rent" ? [
+        ["all", "不限"], ["under500", "1万/月以内"], ["500to800", "1-1.5万/月"], ["over800", "1.5万/月以上"]
+      ] : [
+        ["all", "不限"], ["under500", "500万以内"], ["500to800", "500-800万"], ["over800", "800万以上"]
+      ];
+      budgetSelect.replaceChildren(...options.map(([value, label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        return option;
+      }));
+      updateListings();
+    }
+
+    function matchesBudget(card) {
+      const budget = budgetSelect.value;
+      if (budget === "all" || activeMode === "favorites") return true;
+      const price = Number(card.dataset.total);
+      if (activeMode === "rent") {
+        if (budget === "under500") return price <= 1;
+        if (budget === "500to800") return price > 1 && price <= 1.5;
+        return price > 1.5;
+      }
+      if (budget === "under500") return price <= 500;
+      if (budget === "500to800") return price > 500 && price <= 800;
+      return price > 800;
+    }
+
+    function updateListings() {
+      const query = searchInput.value.trim().toLowerCase();
+      const visible = cards.filter(card => {
+        const matchesMode = activeMode === "favorites"
+          ? favorites.has(card.dataset.id)
+          : card.dataset.kind === activeMode;
+        const matchesFilter = activeFilter === "全部" ||
+          card.dataset.area === activeFilter || card.dataset.rooms === activeFilter;
+        return matchesMode && matchesFilter && matchesBudget(card) &&
+          (!query || card.textContent.toLowerCase().includes(query));
+      });
+      cards.forEach(card => { card.hidden = !visible.includes(card); });
+      if (sortSelect.value === "default") {
+        cards.forEach(card => grid.appendChild(card));
+      } else {
+        visible.sort((a, b) => sortSelect.value === "low"
+          ? Number(a.dataset.total) - Number(b.dataset.total)
+          : Number(b.dataset.total) - Number(a.dataset.total));
+        cards.filter(card => !visible.includes(card)).forEach(card => grid.appendChild(card));
+        visible.forEach(card => grid.appendChild(card));
+      }
+      resultCount.textContent = visible.length;
+      let empty = grid.querySelector(".empty");
+      if (!visible.length && !empty) {
+        empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = activeMode === "favorites" && !favorites.size
+          ? "还没有收藏房源，点房源图片上的 ♡ 收藏心仪房源。"
+          : "暂时没有找到符合条件的房源，试试调整关键词或筛选条件吧。";
+        grid.appendChild(empty);
+      } else if (visible.length && empty) empty.remove();
+      document.querySelectorAll(".heart").forEach(button => {
+        const isSaved = favorites.has(button.closest(".property-card").dataset.id);
+        button.classList.toggle("saved", isSaved);
+        button.setAttribute("aria-pressed", String(isSaved));
+        button.textContent = isSaved ? "♥" : "♡";
+      });
+      const favoritesLink = document.querySelector('.nav-links [data-mode="favorites"]');
+      favoritesLink.textContent = `我的收藏${favorites.size ? ` (${favorites.size})` : ""}`;
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", event => {
+      event.preventDefault();
+      updateListings();
+      document.getElementById("homes").scrollIntoView({ behavior: "smooth" });
+    });
+    searchInput.addEventListener("input", updateListings);
+    sortSelect.addEventListener("change", updateListings);
+    budgetSelect.addEventListener("change", updateListings);
+
+    document.querySelectorAll(".filter-chip").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelector(".filter-chip.selected")?.classList.remove("selected");
+        button.classList.add("selected");
+        activeFilter = button.dataset.filter;
+        updateListings();
+      });
+    });
+    document.querySelectorAll("[data-query]").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        searchInput.value = link.dataset.query;
+        updateListings();
+        document.getElementById("homes").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+    document.querySelectorAll("[data-mode]").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        searchInput.value = "";
+        budgetSelect.value = "all";
+        setMode(link.dataset.mode);
+        document.getElementById("homes").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+    document.querySelector(".quick-card[data-filter]").addEventListener("click", event => {
+      event.preventDefault();
+      searchInput.value = "";
+      budgetSelect.value = "all";
+      sortSelect.value = "default";
+      setMode("sale");
+      document.getElementById("homes").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("resetFilters").addEventListener("click", event => {
+      event.preventDefault();
+      searchInput.value = "";
+      budgetSelect.value = "all";
+      sortSelect.value = "default";
+      setMode("sale");
+    });
+
+    cards.forEach(card => {
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+      actions.innerHTML = '<button class="detail-action" type="button" data-detail>房源详情</button><button class="book-action" type="button" data-book>预约看房</button>';
+      card.querySelector(".card-body").appendChild(actions);
+    });
+
+    function openDetails(card) {
+      selectedCard = card;
+      const image = card.querySelector("img");
+      const specs = card.querySelector(".card-spec").textContent.trim();
+      const location = card.querySelector(".card-location").textContent.trim();
+      const tags = Array.from(card.querySelectorAll(".tag"), tag => tag.textContent.trim());
+      document.getElementById("detailContent").innerHTML = `
+        <img class="detail-photo" src="${escapeHTML(image.src)}" alt="${escapeHTML(image.alt)}">
+        <h3 id="detailTitle">${escapeHTML(cardTitle(card))}</h3>
+        <div class="detail-price">${escapeHTML(cardPrice(card))}</div>
+        <div class="detail-specs"><span>${escapeHTML(specs)}</span><span>${escapeHTML(location)}</span><span>房源编号：${escapeHTML(card.dataset.id)}</span><span>看房方式：预约后顾问联系</span></div>
+        <p class="detail-description">房源介绍：户型布局实用，采光通风良好，周边生活配套完善。房屋面积、价格及配套信息为产品演示数据，实际情况请以线下核验为准。</p>
+        <div class="detail-tags">${tags.map(tag => `<span class="tag">${escapeHTML(tag)}</span>`).join("")}</div>`;
+      detailBackdrop.classList.add("open");
+    }
+
+    function openBooking(card) {
+      selectedCard = card;
+      document.getElementById("bookingProperty").textContent = `预约：${cardTitle(card)} · ${cardPrice(card)}`;
+      const dateInput = document.querySelector('#bookingForm [name="date"]');
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      dateInput.min = new Date(tomorrow.getTime() - tomorrow.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      dateInput.value = dateInput.min;
+      bookingBackdrop.classList.add("open");
+      document.querySelector('#bookingForm [name="name"]').focus();
+    }
+
+    grid.addEventListener("click", event => {
+      const card = event.target.closest(".property-card");
+      if (!card) return;
+      const heart = event.target.closest(".heart");
+      if (heart) {
+        const id = card.dataset.id;
+        if (favorites.has(id)) favorites.delete(id);
+        else favorites.add(id);
+        writeStore(storageKeys.favorites, Array.from(favorites));
+        updateListings();
+        if (accountBackdrop.classList.contains("open") && accountTab === "favorites") renderAccountList();
+        showToast(favorites.has(id) ? "已加入收藏" : "已取消收藏");
+        return;
+      }
+      if (event.target.closest("[data-detail]")) openDetails(card);
+      if (event.target.closest("[data-book]")) openBooking(card);
+    });
+
+    document.getElementById("detailBook").addEventListener("click", () => {
+      detailBackdrop.classList.remove("open");
+      if (selectedCard) openBooking(selectedCard);
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!selectedCard) return;
+      const formData = new FormData(event.currentTarget);
+      appointments = [{
+        id: `appt-${Date.now()}`,
+        propertyId: selectedCard.dataset.id,
+        name: String(formData.get("name")).trim(),
+        phone: String(formData.get("phone")).trim(),
+        date: String(formData.get("date")),
+        time: String(formData.get("time"))
+      }, ...appointments];
+      writeStore(storageKeys.appointments, appointments);
+      event.currentTarget.reset();
+      bookingBackdrop.classList.remove("open");
+      selectedCard = null;
+      renderAccountList();
+      showToast("预约已保存，可在“我的看房”查看记录");
+    });
+
+    function renderAccountList() {
+      if (accountTab === "favorites") {
+        const savedCards = cards.filter(card => favorites.has(card.dataset.id));
+        accountList.innerHTML = savedCards.length ? savedCards.map(card => `
+          <div class="account-item">
+            <div><strong>${escapeHTML(cardTitle(card))}</strong><small>${escapeHTML(cardPrice(card))} · ${escapeHTML(card.dataset.area)}区</small></div>
+            <button type="button" data-account-action="detail" data-card-id="${escapeHTML(card.dataset.id)}">查看</button>
+            <button type="button" data-account-action="remove-favorite" data-card-id="${escapeHTML(card.dataset.id)}">移除</button>
+          </div>`).join("") : '<div class="account-empty">还没有收藏房源，去挑选一套喜欢的房子吧。</div>';
+        return;
+      }
+      accountList.innerHTML = appointments.length ? appointments.map(item => {
+        const card = cards.find(property => property.dataset.id === item.propertyId);
+        return `<div class="account-item">
+          <div><strong>${escapeHTML(card ? cardTitle(card) : "房源已下架")}</strong><small>${escapeHTML(item.date)} ${escapeHTML(item.time)} · ${escapeHTML(item.phone)}</small></div>
+          <button type="button" data-account-action="cancel-appointment" data-appointment-id="${escapeHTML(item.id)}">取消</button>
+        </div>`;
+      }).join("") : '<div class="account-empty">暂无预约记录，打开房源详情即可预约看房。</div>';
+    }
+
+    document.querySelectorAll("[data-account-tab]").forEach(button => {
+      button.addEventListener("click", () => {
+        accountTab = button.dataset.accountTab;
+        document.querySelectorAll("[data-account-tab]").forEach(tab => tab.classList.toggle("active", tab === button));
+        renderAccountList();
+      });
+    });
+    document.querySelectorAll("[data-account]").forEach(button => button.addEventListener("click", () => {
+      renderAccountList();
+      accountBackdrop.classList.add("open");
+    }));
+    accountList.addEventListener("click", event => {
+      const button = event.target.closest("[data-account-action]");
+      if (!button) return;
+      const action = button.dataset.accountAction;
+      const card = cards.find(property => property.dataset.id === button.dataset.cardId);
+      if (action === "detail" && card) {
+        accountBackdrop.classList.remove("open");
+        openDetails(card);
+      } else if (action === "remove-favorite") {
+        favorites.delete(button.dataset.cardId);
+        writeStore(storageKeys.favorites, Array.from(favorites));
+        updateListings();
+        renderAccountList();
+      } else if (action === "cancel-appointment") {
+        appointments = appointments.filter(item => item.id !== button.dataset.appointmentId);
+        writeStore(storageKeys.appointments, appointments);
+        renderAccountList();
+        showToast("预约记录已取消");
+      }
+    });
+
+    document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => {
+      document.getElementById(`${button.dataset.close}Backdrop`).classList.remove("open");
+    }));
+    [bookingBackdrop, detailBackdrop, accountBackdrop].forEach(backdrop => backdrop.addEventListener("click", event => {
+      if (event.target === backdrop) backdrop.classList.remove("open");
+    }));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") [bookingBackdrop, detailBackdrop, accountBackdrop].forEach(backdrop => backdrop.classList.remove("open"));
+    });
+    document.getElementById("cityButton").addEventListener("click", () => showToast("当前展示北京示例房源"));
+
+    updateListings();
+  </script>
+</body>
+</html>
